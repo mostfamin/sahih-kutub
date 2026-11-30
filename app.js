@@ -236,3 +236,8 @@ $('restoreBtn').addEventListener('click', () => {
 loadData().then(init).catch(() => { $('fact').textContent = 'المتصفح مش قادر يحمّل البيانات. جرّب Chrome حديث.'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+(function(){var b=document.getElementById('toTop');if(!b)return;
+function u(){b.hidden=(window.pageYOffset||document.documentElement.scrollTop)<400}
+window.addEventListener('scroll',u,{passive:true});u();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();

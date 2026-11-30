@@ -92,3 +92,7 @@ textarea { width: 100%; font-family: monospace; font-size: 12px; direction: ltr;
 .hrow{display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:6px;margin:8px 0;font-size:12px}
 .htrack{height:12px;background:var(--line);border-radius:6px;overflow:hidden;display:block}
 .htrack span{display:block;height:100%;border-radius:6px}
+
+.totop{position:fixed;bottom:22px;left:18px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(47,127,115,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent}
+.totop[hidden]{display:none}
+.totop:active{background:rgba(47,127,115,.9)}
