@@ -14,8 +14,12 @@
 <main id="app">
   <div class="hero"><div class="orn" aria-hidden="true">✦</div><h1 class="title">صحيح الكتب الستة</h1><div class="orn" aria-hidden="true">✦</div></div>
   <p id="fact" class="muted">بيجهّز…</p>
-  <section id="progress" class="progress" hidden>
+  <div class="tabs" role="tablist"><button type="button" id="tabS" class="tab on" role="tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg> بحث</button><button type="button" id="tabB" class="tab" role="tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg> الفهرس</button><button type="button" id="tabT" class="tab" role="tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> إحصائيات</button></div>
+  <section id="browseView" hidden></section>
+  <section id="statsView" hidden>
+  <div id="progress" class="progress" hidden>
     <h3 id="ph"></h3>
+    <div id="charts" class="charts"></div>
     <ul id="plist"></ul>
     <p id="psave" class="muted"></p>
     <details>
@@ -26,9 +30,8 @@
       <textarea id="restoreText" rows="3" placeholder="الصق الكود هنا (يبدأ بـ HR1:)"></textarea>
       <button id="restoreBtn" type="button" class="chip">استرجاع</button> <span id="restoreMsg" class="muted"></span>
     </details>
+  </div>
   </section>
-  <div class="tabs" role="tablist"><button type="button" id="tabS" class="tab on" role="tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg> بحث</button><button type="button" id="tabB" class="tab" role="tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg> الفهرس</button></div>
-  <section id="browseView" hidden></section>
   <div id="searchView">
   <section class="search">
     <input id="q" type="search" placeholder="ابحث في متن الحديث…" aria-label="ابحث في متن الحديث" autocomplete="off">
@@ -37,6 +40,7 @@
   </section>
   <p id="count" class="muted"></p>
   <div id="list"></div>
+  <div id="spager" class="pager"></div>
   <p id="more" class="muted"></p>
   <p id="hint" class="note">اكتب كلمة أو عبارة من متن الحديث. مثال: «الأعمال بالنيات» أو «الدين يسر». تقدر كمان تختار كتاب من فوق.</p>
   </div>

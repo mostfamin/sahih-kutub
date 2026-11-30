@@ -1,7 +1,8 @@
 'use strict';
 const BOOKS = ['الكل', 'صحيح البخاري', 'صحيح مسلم', 'صحيح أبي داود', 'صحيح الترمذي', 'صحيح النسائي', 'صحيح ابن ماجه'];
 const BOOK_NAMES = BOOKS.slice(1);
-const LIMIT = 40;
+const LIMIT = 50;
+let spg = 0;
 const KEY = 'sahih.read.v1';
 const DIAC = /[\u0610-\u061A\u064B-\u0655\u0670\u06D6-\u06ED\u0640]/g;
 function norm(s) {
@@ -67,8 +68,45 @@ function stats() {
   }
   return { tot, rd, all };
 }
+const COLORS = ['#e53935', '#1e88e5', '#43a047', '#fb8c00', '#8e24aa', '#00acc1'];
+function arc(cx, cy, r, a0, a1) {
+  const p = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return 'M' + cx + ' ' + cy + 'L' + x0 + ' ' + y0 + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + x1 + ' ' + y1 + 'Z';
+}
+function renderCharts(s) {
+  const total = rows.length, pct = total ? s.all / total : 0;
+  // 1. donut
+  const R = 54, C = 2 * Math.PI * R;
+  const donut = '<div class="chart"><h4>نسبة المقروء من الكل</h4><svg viewBox="0 0 160 160" class="donut" role="img" aria-label="نسبة المقروء"><circle cx="80" cy="80" r="' + R + '" fill="none" stroke="#e6dfda" stroke-width="22"/><circle cx="80" cy="80" r="' + R + '" fill="none" stroke="url(#g1)" stroke-width="22" stroke-dasharray="' + (C * pct) + ' ' + C + '" transform="rotate(-90 80 80)" stroke-linecap="butt"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43a047"/><stop offset="1" stop-color="#00acc1"/></linearGradient></defs><text x="80" y="78" text-anchor="middle" font-size="26" font-weight="700" fill="#2b2220">' + ar(Math.round(pct * 1000) / 10) + '٪</text><text x="80" y="100" text-anchor="middle" font-size="11" fill="#5b4f4b">' + ar(s.all) + ' من ' + ar(total) + '</text></svg></div>';
+  // 2. bars per book: read vs total
+  const BW = 300, BH = 190, bw = 34, gap = (BW - 6 * bw) / 7, maxT = Math.max.apply(null, s.tot) || 1;
+  let bars = '';
+  BOOK_NAMES.forEach((n, b) => {
+    const x = gap + b * (bw + gap), ht = 130 * s.tot[b] / maxT, hr = 130 * s.rd[b] / maxT, y0 = 150;
+    bars += '<rect x="' + (BW - x - bw) + '" y="' + (y0 - ht) + '" width="' + bw + '" height="' + ht + '" rx="4" fill="' + COLORS[b] + '" opacity=".22"/>' +
+      '<rect x="' + (BW - x - bw) + '" y="' + (y0 - hr) + '" width="' + bw + '" height="' + hr + '" rx="4" fill="' + COLORS[b] + '"/>' +
+      '<text x="' + (BW - x - bw / 2) + '" y="' + (y0 - ht - 4) + '" text-anchor="middle" font-size="9" fill="#5b4f4b">' + ar(s.rd[b]) + '</text>' +
+      '<text x="' + (BW - x - bw / 2) + '" y="166" text-anchor="middle" font-size="9" fill="#2b2220">' + n.replace('صحيح ', '') + '</text>';
+  });
+  const barch = '<div class="chart"><h4>المقروء من كل كتاب (الشفاف = الإجمالي)</h4><svg viewBox="0 0 ' + BW + ' ' + BH + '" class="bars" role="img" aria-label="أعمدة الكتب">' + bars + '</svg></div>';
+  // 3. pie share of reads
+  let pie = '', a0 = -Math.PI / 2;
+  if (s.all) {
+    s.rd.forEach((v, b) => { if (!v) return; const a1 = a0 + 2 * Math.PI * v / s.all;
+      pie += v === s.all ? '<circle cx="80" cy="80" r="70" fill="' + COLORS[b] + '"/>' : '<path d="' + arc(80, 80, 70, a0, a1) + '" fill="' + COLORS[b] + '" stroke="#fff" stroke-width="1.5"/>'; a0 = a1; });
+  } else pie = '<circle cx="80" cy="80" r="70" fill="#e6dfda"/>';
+  const legend = BOOK_NAMES.map((n, b) => '<li><i style="background:' + COLORS[b] + '"></i>' + n + ' <b>' + ar(s.all ? Math.round(1000 * s.rd[b] / s.all) / 10 : 0) + '٪</b></li>').join('');
+  const piech = '<div class="chart"><h4>توزيع قراءتك على الكتب</h4><svg viewBox="0 0 160 160" class="donut" role="img" aria-label="توزيع القراءة">' + pie + '</svg><ul class="legend">' + legend + '</ul></div>';
+  // 4. horizontal progress per book
+  const hb = BOOK_NAMES.map((n, b) => { const p = s.tot[b] ? 100 * s.rd[b] / s.tot[b] : 0;
+    return '<div class="hrow"><span class="hn">' + n + '</span><span class="htrack"><span style="width:' + p + '%;background:' + COLORS[b] + '"></span></span><span class="hp">' + ar(Math.round(p * 10) / 10) + '٪</span></div>'; }).join('');
+  $('charts').innerHTML = donut + piech + barch + '<div class="chart"><h4>نسبة إنجاز كل كتاب</h4>' + hb + '</div>';
+}
 function renderProgress() {
+  if ($('statsView').hidden) return;
   const s = stats();
+  renderCharts(s);
   $('ph').textContent = 'تقدّم القراءة: ' + ar(s.all) + ' حديثًا مقروءًا';
   $('plist').innerHTML = BOOK_NAMES.map((n, b) =>
     '<li><span class="pname">' + n + '</span><span>قرأت ' + ar(s.rd[b]) + ' من ' + ar(s.tot[b]) + '، باقي ' + ar(s.tot[b] - s.rd[b]) +
@@ -80,7 +118,7 @@ let results = [];
 function search() {
   const words = norm($('q').value).split(' ').filter(Boolean);
   const phrase = words.join(' '), exact = $('exact').checked, multi = words.length > 1;
-  results = [];
+  results = []; spg = 0;
   if (phrase) {
     for (let i = 0; i < idx.length; i++) {
       if (book !== 'الكل' && !rows[i][1].includes(book)) continue;
@@ -92,12 +130,18 @@ function search() {
   }
   $('hint').hidden = !!phrase;
   $('count').textContent = !phrase ? '' : results.length === 0 ? 'مفيش نتيجة مطابقة' : ar(results.length) + ' نتيجة' + (book !== 'الكل' ? ' في ' + book : '');
+  renderResults();
+}
+function renderResults() {
   const SVG = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
-  $('list').innerHTML = results.slice(0, LIMIT).map((i, n) =>
+  $('list').innerHTML = results.slice(spg * LIMIT, (spg + 1) * LIMIT).map((i, n) =>
     '<article class="card' + (isBit(i) ? ' read' : '') + '"><p class="matn"><span class="num">' + ar(n + 1) + '. </span>' + renderMatn(rows[i][0], rows[i][1]) +
     '</p><div class="foot2"><p class="book">' + rows[i][1] + '</p><button type="button" class="rd' + (isBit(i) ? ' on' : '') + '" data-i="' + i +
     '" aria-pressed="' + isBit(i) + '" aria-label="علّم الحديث كمقروء">' + SVG + '</button></div></article>').join('');
-  $('more').textContent = results.length > LIMIT ? 'وفي ' + ar(results.length - LIMIT) + ' نتيجة تانية. ضيّق البحث بكلمة زيادة.' : '';
+  const np = Math.ceil(results.length / LIMIT);
+  $('more').textContent = np > 1 ? 'الصفحة ' + ar(spg + 1) + ' من ' + ar(np) + ' · ' + ar(results.length) + ' نتيجة' : '';
+  $('spager').innerHTML = np > 1 ? (spg > 0 ? '<button type="button" class="chip" data-act="sprev">‹ السابق</button>' : '<span></span>') +
+    (spg < np - 1 ? '<button type="button" class="chip on" data-act="snext">التالي ›</button>' : '<span></span>') : '';
 }
 
 const SVG2 = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
@@ -125,12 +169,14 @@ function renderBrowse() {
   v.innerHTML = h;
 }
 function setMode(m) {
-  $('browseView').hidden = m !== 'b'; $('searchView').hidden = m === 'b';
-  $('tabB').classList.toggle('on', m === 'b'); $('tabS').classList.toggle('on', m !== 'b');
+  $('browseView').hidden = m !== 'b'; $('statsView').hidden = m !== 't'; $('searchView').hidden = m === 'b' || m === 't';
+  $('tabB').classList.toggle('on', m === 'b'); $('tabT').classList.toggle('on', m === 't'); $('tabS').classList.toggle('on', m !== 'b' && m !== 't');
   if (m === 'b') renderBrowse();
+  if (m === 't') renderProgress();
 }
 $('tabS').addEventListener('click', () => setMode('s'));
 $('tabB').addEventListener('click', () => setMode('b'));
+$('tabT').addEventListener('click', () => setMode('t'));
 $('browseView').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.classList.contains('rd')) {
@@ -166,6 +212,10 @@ $('chips').addEventListener('click', (e) => {
   book = b.dataset.b;
   document.querySelectorAll('#chips .chip').forEach((c) => c.classList.toggle('on', c.dataset.b === book));
   search();
+});
+$('spager').addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  spg += t.dataset.act === 'snext' ? 1 : -1; renderResults(); $('count').scrollIntoView();
 });
 $('q').addEventListener('input', search);
 $('exact').addEventListener('change', search);

@@ -1,4 +1,4 @@
-const CACHE = 'sahih-v4';
+const CACHE = 'sahih-v5';
 const FILES = ['./', './index.html', './app.js', './style.css', './data.gz', './index.json', './salawat.ttf', './LaylaThuluth.woff2', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -11,6 +11,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request))
+    fetch(e.request).then((r) => { if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); } return r; })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

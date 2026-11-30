@@ -80,3 +80,15 @@ textarea { width: 100%; font-family: monospace; font-size: 12px; direction: ltr;
 
 .tab svg{vertical-align:-3px;margin-inline-end:4px}
 .sk-tab,.tab{display:flex;align-items:center;justify-content:center;gap:6px;flex-direction:row}
+
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:10px 0 16px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.chart h4{margin:0 0 8px;font-size:14px;color:var(--ink)}
+.donut{width:100%;max-width:190px;height:auto}
+.bars{width:100%;height:auto}
+.legend{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:12px;text-align:right}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.hrow{display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:6px;margin:8px 0;font-size:12px}
+.htrack{height:12px;background:var(--line);border-radius:6px;overflow:hidden;display:block}
+.htrack span{display:block;height:100%;border-radius:6px}
