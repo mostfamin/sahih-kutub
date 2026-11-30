@@ -80,16 +80,16 @@ function renderCharts(s) {
   const R = 54, C = 2 * Math.PI * R;
   const donut = '<div class="chart"><h4>نسبة المقروء من الكل</h4><svg viewBox="0 0 160 160" class="donut" role="img" aria-label="نسبة المقروء"><circle cx="80" cy="80" r="' + R + '" fill="none" stroke="#e6dfda" stroke-width="22"/><circle cx="80" cy="80" r="' + R + '" fill="none" stroke="url(#g1)" stroke-width="22" stroke-dasharray="' + (C * pct) + ' ' + C + '" transform="rotate(-90 80 80)" stroke-linecap="butt"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43a047"/><stop offset="1" stop-color="#00acc1"/></linearGradient></defs><text x="80" y="78" text-anchor="middle" font-size="26" font-weight="700" fill="#2b2220">' + ar(Math.round(pct * 1000) / 10) + '٪</text><text x="80" y="100" text-anchor="middle" font-size="11" fill="#5b4f4b">' + ar(s.all) + ' من ' + ar(total) + '</text></svg></div>';
   // 2. bars per book: read vs total
-  const BW = 300, BH = 190, bw = 34, gap = (BW - 6 * bw) / 7, maxT = Math.max.apply(null, s.tot) || 1;
+  const BW = 300, BH = 190, bw = 34, gap = (BW - 6 * bw) / 7, maxT = Math.max.apply(null, s.rd) || 1;
   let bars = '';
   BOOK_NAMES.forEach((n, b) => {
-    const x = gap + b * (bw + gap), ht = 130 * s.tot[b] / maxT, hr = 130 * s.rd[b] / maxT, y0 = 150;
+    const x = gap + b * (bw + gap), ht = 130 * s.rd[b] / maxT, hr = 130 * s.rd[b] / maxT, y0 = 150;
     bars += '<rect x="' + (BW - x - bw) + '" y="' + (y0 - ht) + '" width="' + bw + '" height="' + ht + '" rx="4" fill="' + COLORS[b] + '" opacity=".22"/>' +
       '<rect x="' + (BW - x - bw) + '" y="' + (y0 - hr) + '" width="' + bw + '" height="' + hr + '" rx="4" fill="' + COLORS[b] + '"/>' +
       '<text x="' + (BW - x - bw / 2) + '" y="' + (y0 - ht - 4) + '" text-anchor="middle" font-size="9" fill="#5b4f4b">' + ar(s.rd[b]) + '</text>' +
       '<text x="' + (BW - x - bw / 2) + '" y="166" text-anchor="middle" font-size="9" fill="#2b2220">' + n.replace('صحيح ', '') + '</text>';
   });
-  const barch = '<div class="chart"><h4>المقروء من كل كتاب (الشفاف = الإجمالي)</h4><svg viewBox="0 0 ' + BW + ' ' + BH + '" class="bars" role="img" aria-label="أعمدة الكتب">' + bars + '</svg></div>';
+  const barch = '<div class="chart"><h4>المقروء من كل كتاب (عدد الأحاديث)</h4><svg viewBox="0 0 ' + BW + ' ' + BH + '" class="bars" role="img" aria-label="أعمدة الكتب">' + bars + '</svg></div>';
   // 3. pie share of reads
   let pie = '', a0 = -Math.PI / 2;
   if (s.all) {
