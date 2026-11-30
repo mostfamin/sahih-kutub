@@ -1,0 +1,82 @@
+@font-face { font-family: "SalawatGlyph"; src: url("./salawat.ttf") format("truetype"); font-display: block; }
+:root { --ink:#2b2220; --ink2:#5b4f4b; --ink4:#9a8f8a; --line:#e6dfda; --raised:#f5f1ee; --page:#fdfcfb; --teal:#2f7f73; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); font-family: "Noto Naskh Arabic","Amiri",system-ui,sans-serif; }
+#app { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; }
+h1 { font-size: 26px; margin: 8px 0 2px; }
+.muted { color: var(--ink2); font-size: 13px; margin: 6px 0; }
+.note { color: var(--ink2); font-size: 14px; line-height: 1.9; }
+.foot { margin-top: 28px; color: var(--ink4); }
+.search { display: grid; gap: 10px; margin: 10px 0 4px; }
+#q { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--ink); }
+#q:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.chip { flex: 0 0 auto; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink2); font: inherit; font-size: 14px; cursor: pointer; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.exact { display: flex; align-items: center; gap: 8px; color: var(--ink2); font-size: 14px; cursor: pointer; }
+.exact input { accent-color: var(--teal); width: 16px; height: 16px; }
+.card { padding: 14px 0; border-top: 1px solid var(--line); }
+.card.read { background: rgba(46,139,87,.07); }
+.matn { margin: 0 0 8px; font-size: 18px; line-height: 2.05; text-align: right; }
+.num { color: var(--teal); font-weight: 700; }
+.foot2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.book { margin: 0; font-size: 13px; font-weight: 600; color: var(--teal); }
+.aya { color: #c62828; }
+.sal { font-family: "SalawatGlyph","Noto Naskh Arabic",serif; color: #2e8b57; font-size: 1.25em; }
+.rd { width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.rd svg path { fill: none; stroke: var(--ink4); stroke-width: 1.8; stroke-linejoin: round; }
+.rd.on svg path { fill: #c0392b; stroke: #c0392b; }
+.progress { margin: 10px 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
+.progress h3 { margin: 0 0 8px; font-size: 15px; }
+.progress ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.progress li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 13px; color: var(--ink2); }
+.pname { font-weight: 700; color: var(--ink); }
+.pbar { grid-column: 1 / -1; height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.pbar span { display: block; height: 100%; background: #2e8b57; }
+details { margin-top: 8px; font-size: 13px; color: var(--ink2); }
+summary { cursor: pointer; padding: 6px 0; }
+textarea { width: 100%; font-family: monospace; font-size: 12px; direction: ltr; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--page); color: var(--ink); }
+
+@font-face { font-family: "LaylaThuluth"; src: url("./LaylaThuluth.woff2") format("woff2"); font-display: block; }
+.hero {
+    margin: 10px 0 14px;
+    padding: 26px 12px 30px;
+    text-align: center;
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 30%, #2f7a54 0%, #1b5e3b 55%, #123f28 100%);
+    box-shadow: inset 0 0 0 3px #123f28, inset 0 0 0 5px #d4af37, inset 0 0 0 8px #123f28, inset 0 0 0 9px rgba(212,175,55,.6), 0 8px 18px rgba(18,63,40,.35);
+}
+.orn { display: flex; align-items: center; justify-content: center; gap: 10px; color: #d4af37; font-size: 18px; line-height: 1; }
+.orn::before, .orn::after { content: ""; height: 2px; width: 22%; background: linear-gradient(90deg, transparent, #d4af37, transparent); }
+.title {
+    margin: 6px 0 4px;
+    font-family: "LaylaThuluth", "Noto Naskh Arabic", serif;
+    font-weight: 400;
+    font-size: clamp(54px, 15vw, 104px);
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: #f7e7ad;
+    text-shadow:
+        0 1px 0 #e0bf5a, 0 2px 0 #cfa93f, 0 3px 0 #bf9a33, 0 4px 0 #ad8a2a,
+        0 5px 0 #9b7a22, 0 6px 0 #8a6b1c, 0 7px 0 #795c17, 0 8px 0 #6a4f13,
+        0 10px 8px rgba(0,0,0,.45), 0 16px 22px rgba(0,0,0,.45), 0 0 26px rgba(255,226,140,.25);
+}
+@media (prefers-reduced-motion: no-preference) { .title { transition: transform .3s; } }
+
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tab{flex:1;padding:10px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;font:inherit;font-size:1.05rem;color:inherit}
+.tab.on{background:#1b5e3b;color:#fff;border-color:#1b5e3b}
+.blist,.slist{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bitem,.sitem{width:100%;display:flex;gap:10px;align-items:center;text-align:start;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.35);background:transparent;font:inherit;color:inherit}
+.bitem{flex-direction:column;align-items:flex-start;gap:2px}
+.bname{font-size:1.25rem;font-weight:700}
+.bsub,.ssub{font-size:.85rem;opacity:.7}
+.sn{min-width:2.2em;opacity:.6}
+.sname{flex:1;font-size:1.05rem}
+.back{background:none;border:none;font:inherit;color:#1b5e3b;padding:6px 0;font-size:1rem}
+.bh{margin:6px 0 10px;font-size:1.3rem}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:16px 0}
+[hidden]{display:none!important}
+
+.tab svg{vertical-align:-3px;margin-inline-end:4px}
+.sk-tab,.tab{display:flex;align-items:center;justify-content:center;gap:6px;flex-direction:row}
