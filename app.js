@@ -135,7 +135,7 @@ function search() {
 function renderResults() {
   const SVG = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
   $('list').innerHTML = results.slice(spg * LIMIT, (spg + 1) * LIMIT).map((i, n) =>
-    '<article class="card' + (isBit(i) ? ' read' : '') + '"><p class="matn"><span class="num">' + ar(n + 1) + '. </span>' + renderMatn(rows[i][0], rows[i][1]) +
+    '<article class="card' + (isBit(i) ? ' read' : '') + '"><p class="matn"><span class="num">' + ar(spg * LIMIT + n + 1) + '. </span>' + renderMatn(rows[i][0], rows[i][1]) +
     '</p><div class="foot2"><p class="book">' + rows[i][1] + '</p><button type="button" class="rd' + (isBit(i) ? ' on' : '') + '" data-i="' + i +
     '" aria-pressed="' + isBit(i) + '" aria-label="علّم الحديث كمقروء">' + SVG + '</button></div></article>').join('');
   const np = Math.ceil(results.length / LIMIT);
